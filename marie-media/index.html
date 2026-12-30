@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Marie You — follow for plant rescues, propagation & easy care. Shop my guides, get plant help, or work with Marie Media in Little Rock, Arkansas." />
+<link rel="icon" href="data:," />
+<title>Marie You — Plants, Guides, Plant Help &amp; Marie Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fff2f8; --bg2:#ffe3f1; --card:#ffffff; --card2:#fff8fc;
+    --ink:#3d1030; --muted:#7a4466; --pink:#ff6ec7; --pink-deep:#e8439f;
+    --pink-soft:#ffd6ec; --lav:#c9a7eb; --lav-soft:#efe4fd; --mint:#7fe3c0;
+    --mint-soft:#dcf8ec; --line:#f6c4de; --shadow:0 10px 0 rgba(232,67,159,.14),0 22px 40px rgba(61,16,48,.10);
+    --btn-ink:#ffffff; --chip:#ffffff; --navbg:rgba(255,242,248,.92);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#220a1c; --bg2:#2e0f26; --card:#38142e; --card2:#421a38;
+      --ink:#fff0f8; --muted:#f3bcd9; --pink:#ff8fd2; --pink-deep:#ff6ec7;
+      --pink-soft:#5a2149; --lav:#c9a7eb; --lav-soft:#452a5e; --mint:#7fe3c0;
+      --mint-soft:#17493a; --line:#6b2d56; --shadow:0 10px 0 rgba(0,0,0,.25),0 22px 40px rgba(0,0,0,.35);
+      --btn-ink:#3d1030; --chip:#421a38; --navbg:rgba(34,10,28,.92);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif; font-size:17px; line-height:1.55;
+    background:
+      radial-gradient(560px 380px at 105% -60px, var(--pink-soft), transparent 65%),
+      radial-gradient(520px 360px at -120px 620px, var(--lav-soft), transparent 65%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary,input,textarea{ min-height:2.75rem; font:inherit; }
+  a{color:var(--pink-deep)}
+  :focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:10px}
+  .wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+  h1,h2,h3{font-family:"Bowlby One",system-ui,sans-serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:.2px}
+  h2{font-size:clamp(1.7rem,5.4vw,2.6rem)}
+  h2 .pop{color:var(--pink-deep)}
+  .hand{font-family:"Caveat",cursive;font-weight:700}
+  .lead{color:var(--muted);font-weight:700;max-width:42rem}
+  section{padding:2.6rem 0;scroll-margin-top:96px}
+  .section-head{margin-bottom:1.4rem}
+  .section-head .hand{color:var(--pink-deep);font-size:1.45rem;display:block;transform:rotate(-1.5deg)}
+
+  /* sticky nav */
+  .topnav{
+    position:sticky;top:0;z-index:50;background:var(--navbg);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:2.5px solid var(--ink);
+  }
+  .topnav-inner{
+    width:min(1120px,100% - 2rem);margin-inline:auto;
+    display:flex;align-items:center;gap:.6rem;padding:.55rem 0;flex-wrap:wrap;
+  }
+  .brand{
+    font-family:"Bowlby One",sans-serif;font-size:1.15rem;color:var(--ink);
+    text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;gap:.4rem;
+    min-height:44px;
+  }
+  .brand .heart{color:var(--pink-deep)}
+  .topnav nav{display:flex;gap:.35rem;flex-wrap:wrap}
+  .topnav nav a{
+    color:var(--ink);text-decoration:none;font-weight:900;font-size:.95rem;
+    padding:.55rem .85rem;border-radius:999px;border:2px solid transparent;min-height:44px;
+    display:inline-flex;align-items:center;
+  }
+  .topnav nav a:hover{border-color:var(--ink);background:var(--card)}
+  .topnav nav a.cta{background:var(--pink);color:var(--btn-ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  @media (max-width:560px){
+    .brand{width:100%;margin-right:0;min-height:36px}
+    .topnav nav{width:100%;justify-content:space-between}
+    .topnav nav a{padding:.5rem .6rem;font-size:.9rem}
+    section{scroll-margin-top:128px}
+  }
+
+  /* hero */
+  .hero{padding:2rem 0 1.6rem}
+  .hero-grid{display:grid;gap:1.8rem;align-items:center}
+  .sticker{
+    display:inline-flex;align-items:center;gap:.45rem;background:var(--card);
+    border:2px solid var(--ink);border-radius:999px;padding:.35rem .9rem;
+    font-weight:900;font-size:.92rem;box-shadow:3px 3px 0 var(--pink);
+    transform:rotate(-1.5deg);
+  }
+  .sticker svg{width:16px;height:16px;flex:none}
+  h1{font-size:clamp(2.35rem,9vw,4.4rem);margin:1rem 0 .9rem}
+  h1 .pop{color:var(--pink-deep)}
+  h1 .under{position:relative;white-space:nowrap}
+  h1 .under::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;border-radius:99px;background:var(--mint);z-index:-1;opacity:.85}
+  .hero p.intro{font-size:1.13rem;font-weight:700;color:var(--muted);max-width:34rem;margin:0 0 1.4rem}
+  .hero p.intro strong{color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:52px;padding:.8rem 1.5rem;border-radius:999px;border:2.5px solid var(--ink);
+    font-weight:900;text-decoration:none;font-size:1.02rem;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--pink);color:var(--btn-ink);box-shadow:4px 4px 0 var(--ink)}
+  .btn-ghost{background:var(--card);color:var(--ink);box-shadow:4px 4px 0 var(--pink-soft)}
+  .btn-mint{background:var(--mint-soft);color:var(--ink);box-shadow:4px 4px 0 var(--mint)}
+  .btn:hover{transform:translate(-1px,-2px)}
+  .btn-primary:hover{box-shadow:6px 6px 0 var(--ink)}
+  .hero-note{margin-top:1rem;font-weight:800;color:var(--muted);font-size:.95rem}
+  .hero-art{position:relative;max-width:460px;margin-inline:auto;width:100%}
+  .hero-art img{
+    width:100%;height:auto;display:block;border-radius:34px;
+    border:3px solid var(--ink);box-shadow:8px 8px 0 var(--pink);
+    transform:rotate(1.6deg);background:var(--pink-soft);
+  }
+  .tape{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+    background:var(--lav-soft);border:2px dashed var(--lav);color:var(--ink);
+    font-family:"Caveat",cursive;font-weight:700;font-size:1.25rem;
+    padding:.1rem 1.1rem;border-radius:6px;z-index:2;white-space:nowrap;
+  }
+
+  /* socials */
+  .socials{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.3rem}
+  .social{
+    display:inline-flex;align-items:center;gap:.45rem;background:var(--card);color:var(--ink);
+    border:2.5px solid var(--ink);border-radius:999px;padding:.55rem 1rem;min-height:48px;
+    font-weight:900;text-decoration:none;font-size:.95rem;box-shadow:3px 3px 0 var(--pink-soft);
+    transition:transform .15s ease;
+  }
+  a.social:hover{transform:translate(-1px,-2px)}
+  .social small{color:var(--muted);font-weight:800}
+  .social .dot{width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);flex:none}
+  .social:nth-child(2) .dot{background:var(--lav)}
+  .social:nth-child(3) .dot{background:var(--mint)}
+  .social:nth-child(4) .dot{background:var(--pink-deep)}
+  .social:nth-child(5) .dot{background:var(--lav)}
+
+  /* lanes */
+  .lanes{display:grid;gap:1rem}
+  .lane{
+    display:block;background:var(--card);border:2.5px solid var(--ink);border-radius:26px;
+    padding:1.3rem;color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--pink-soft);
+    transition:transform .15s ease;
+  }
+  .lane:nth-child(2){box-shadow:6px 6px 0 var(--mint-soft)}
+  .lane:nth-child(3){box-shadow:6px 6px 0 var(--lav-soft)}
+  .lane:hover{transform:translate(-1px,-3px)}
+  .lane .hand{color:var(--pink-deep);font-size:1.3rem;display:block}
+  .lane h3{font-size:1.3rem;margin:.15rem 0 .4rem}
+  .lane p{margin:0;color:var(--muted);font-weight:700}
+  .lane .go{font-weight:900;color:var(--pink-deep);margin-top:.7rem;display:inline-block}
+
+  /* shop */
+  .shop-grid{display:grid;gap:1.1rem}
+  .product{
+    background:var(--card);border:2.5px solid var(--ink);border-radius:28px;
+    padding:1.5rem 1.4rem;box-shadow:6px 6px 0 var(--pink-soft);
+    display:flex;flex-direction:column;
+  }
+  .product:nth-child(2){box-shadow:6px 6px 0 var(--lav-soft)}
+  .product:nth-child(3){box-shadow:6px 6px 0 var(--mint-soft)}
+  .product:nth-child(4){box-shadow:6px 6px 0 var(--pink-soft)}
+  .product .tag{
+    align-self:flex-start;background:var(--pink-soft);border:2px solid var(--ink);
+    border-radius:999px;padding:.2rem .8rem;font-weight:900;font-size:.85rem;margin-bottom:.9rem;
+  }
+  .product:nth-child(2) .tag{background:var(--lav-soft)}
+  .product:nth-child(3) .tag{background:var(--mint-soft)}
+  .product h3{font-size:1.4rem;margin-bottom:.5rem}
+  .product p{margin:0 0 1rem;color:var(--muted);font-weight:700;flex:1}
+  .product .row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .price{font-family:"Bowlby One",sans-serif;font-size:1.9rem;color:var(--pink-deep);line-height:1}
+  .product .btn{min-height:50px;padding:.7rem 1.3rem}
+  .code-banner{
+    margin-top:1.2rem;background:var(--ink);color:#fff2f8;border-radius:28px;
+    border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--pink);padding:1.6rem;
+  }
+  @media (prefers-color-scheme: dark){ .code-banner{background:#180713;border-color:var(--pink)} }
+  .code-banner .hand{color:var(--pink);font-size:1.5rem;display:block;transform:rotate(-1.2deg)}
+  .code-banner h3{color:#fff2f8;font-size:1.5rem;margin:.2rem 0 .5rem}
+  .code-banner p{color:#f8cfe4;font-weight:700;margin:0 0 1rem;max-width:40rem}
+  .code-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .code{
+    font-family:"Bowlby One",sans-serif;font-size:1.25rem;letter-spacing:1px;
+    background:#fff2f8;color:#3d1030;border:2.5px dashed var(--pink-deep);
+    border-radius:16px;padding:.65rem 1.2rem;
+  }
+  .code-banner .btn{background:var(--pink);color:#3d1030;box-shadow:4px 4px 0 #fff2f8}
+  .code-banner .btn-light{background:#fff2f8;color:#3d1030;box-shadow:4px 4px 0 var(--pink)}
+  .brand-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem}
+  .brand-chips span{
+    border:2px solid var(--pink);border-radius:999px;padding:.4rem .95rem;
+    font-weight:900;font-size:.93rem;color:#fff2f8;
+  }
+  .code-note{font-weight:800;color:#f8cfe4;font-size:.94rem;margin:.8rem 0 0;min-height:1.4em}
+
+  /* plant help */
+  .help-grid{display:grid;gap:1.1rem}
+  .help-card{
+    background:var(--card);border:2.5px solid var(--ink);border-radius:28px;
+    padding:1.6rem 1.5rem;box-shadow:6px 6px 0 var(--mint-soft);
+  }
+  .help-card:nth-child(2){box-shadow:6px 6px 0 var(--pink-soft)}
+  .help-card h3{font-size:1.45rem;margin-bottom:.55rem}
+  .help-card p{margin:0 0 1rem;color:var(--muted);font-weight:700}
+  .help-card ol{margin:0 0 1.2rem;padding-left:1.3rem;font-weight:800;display:grid;gap:.35rem}
+
+  /* stats / media kit */
+  .stats{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;
+    background:var(--card);border:2.5px solid var(--ink);border-radius:28px;
+    padding:1.3rem 1.1rem;box-shadow:var(--shadow);
+  }
+  .stat{text-align:center;padding:.4rem .2rem}
+  .stat b{font-family:"Bowlby One",sans-serif;font-weight:400;font-size:clamp(1.55rem,6vw,2.3rem);display:block;color:var(--pink-deep);line-height:1.1}
+  .stat span{font-weight:800;color:var(--muted);font-size:.92rem}
+  .stats-note{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;margin:.7rem 0 0}
+  .kit-grid{display:grid;gap:1rem;margin-top:1.2rem}
+  .kit{
+    background:var(--card2);border:2.5px dashed var(--line);border-radius:26px;padding:1.3rem;
+  }
+  .kit h3{font-size:1.15rem;margin-bottom:.5rem}
+  .kit ul{margin:0;padding:0;list-style:none;display:grid;gap:.4rem;font-weight:800;color:var(--muted)}
+  .kit ul li{display:flex;gap:.55rem;align-items:flex-start}
+  .kit ul li::before{content:"";flex:none;width:10px;height:10px;margin-top:.45em;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+
+  /* services */
+  .cards{display:grid;gap:1.1rem}
+  .card{
+    background:var(--card);border:2.5px solid var(--ink);border-radius:28px;
+    padding:1.5rem 1.4rem;box-shadow:6px 6px 0 var(--pink-soft);
+  }
+  .card:nth-child(2){box-shadow:6px 6px 0 var(--lav-soft)}
+  .card:nth-child(3){box-shadow:6px 6px 0 var(--mint-soft)}
+  .card:nth-child(4){box-shadow:6px 6px 0 var(--pink-soft)}
+  .icon{
+    width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+    border:2.5px solid var(--ink);margin-bottom:1rem;background:var(--pink-soft);
+  }
+  .card:nth-child(2) .icon{background:var(--lav-soft)}
+  .card:nth-child(3) .icon{background:var(--mint-soft)}
+  .icon svg{width:28px;height:28px}
+  .card h3{font-size:1.35rem;margin-bottom:.55rem}
+  .card p{margin:0 0 .8rem;color:var(--muted);font-weight:700}
+  .card ul{margin:0 0 1rem;padding:0;list-style:none;display:grid;gap:.4rem;font-weight:800}
+  .card ul li{display:flex;gap:.55rem;align-items:flex-start}
+  .card ul li::before{content:"";flex:none;width:10px;height:10px;margin-top:.45em;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+  .price-tag{
+    display:inline-block;background:var(--ink);color:var(--bg);font-weight:900;
+    border-radius:999px;padding:.32rem .95rem;font-size:.95rem;
+  }
+  @media (prefers-color-scheme: dark){ .price-tag{color:#3d1030;background:var(--pink)} }
+  .fine{font-size:.93rem}
+
+  /* steps */
+  .steps{display:grid;gap:1rem;counter-reset:step}
+  .step{
+    display:flex;gap:1.1rem;align-items:flex-start;background:var(--card2);
+    border:2.5px dashed var(--line);border-radius:26px;padding:1.3rem;
+  }
+  .step-num{
+    flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Bowlby One",sans-serif;font-size:1.35rem;background:var(--pink);
+    color:var(--btn-ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  }
+  .step h3{font-size:1.2rem;margin-bottom:.3rem}
+  .step p{margin:0;color:var(--muted);font-weight:700}
+
+  /* proof */
+  .proof{
+    background:var(--ink);color:#fff2f8;border-radius:34px;padding:2rem 1.6rem;
+    border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--pink);position:relative;overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){ .proof{background:#180713;border-color:var(--pink)} }
+  .proof .hand{color:var(--pink);font-size:1.6rem;display:block;transform:rotate(-1.5deg)}
+  .proof h2{color:#fff2f8;margin:.3rem 0 .8rem}
+  .proof p{font-weight:700;color:#f8cfe4;max-width:40rem;margin:0 0 1rem}
+  .proof .who{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+  .proof .who span{
+    border:2px solid var(--pink);border-radius:999px;padding:.35rem .95rem;
+    font-weight:900;font-size:.93rem;color:#fff2f8;
+  }
+  .work-intro{display:grid;gap:1.8rem;align-items:center;margin-bottom:2rem}
+  .work-intro .hero-art{max-width:380px}
+
+  /* packages */
+  .pkg-grid{display:grid;gap:1rem}
+  .pkg{
+    background:var(--card);border:2.5px solid var(--ink);border-radius:26px;
+    padding:1.35rem;display:flex;flex-direction:column;gap:.4rem;
+  }
+  .pkg.featured{background:var(--pink-soft);box-shadow:6px 6px 0 var(--pink)}
+  .pkg .pkg-name{font-weight:900;font-size:1.05rem}
+  .pkg .pkg-price{font-family:"Bowlby One",sans-serif;font-size:2rem;color:var(--pink-deep);line-height:1.1}
+  .pkg .pkg-price small{font-size:1rem;color:var(--muted);font-family:"Nunito",sans-serif;font-weight:900}
+  .pkg p{margin:0;color:var(--muted);font-weight:700;flex:1}
+  .pkg button{
+    margin-top:.7rem;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);
+    border-radius:999px;font-weight:900;cursor:pointer;padding:.6rem 1rem;min-height:48px;
+    box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease;
+  }
+  .pkg button:hover{transform:translate(-1px,-2px)}
+  .pkg button[aria-pressed="true"]{background:var(--pink);color:var(--btn-ink)}
+
+  /* inquiry builder */
+  .builder{
+    background:var(--card);border:2.5px solid var(--ink);border-radius:34px;
+    padding:1.8rem 1.5rem;box-shadow:var(--shadow);
+  }
+  .builder h2{margin-bottom:.5rem}
+  .field{margin-top:1.15rem}
+  .field label{display:block;font-weight:900;margin-bottom:.45rem}
+  .field input[type="text"],.field textarea{
+    width:100%;border:2.5px solid var(--line);border-radius:18px;background:var(--card2);
+    color:var(--ink);padding:.8rem 1rem;font-weight:700;
+  }
+  .field textarea{min-height:96px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.75}
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem}
+  .chip{
+    border:2.5px solid var(--ink);background:var(--chip);color:var(--ink);
+    border-radius:999px;padding:.55rem 1.05rem;font-weight:900;cursor:pointer;min-height:48px;
+  }
+  .chip[aria-pressed="true"]{background:var(--pink);color:var(--btn-ink);box-shadow:3px 3px 0 var(--ink)}
+  .builder .cta-row{margin-top:1.5rem}
+  .copy-note{font-weight:800;color:var(--muted);font-size:.94rem;margin:.9rem 0 0;min-height:1.4em}
+
+  /* faq */
+  .faq{display:grid;gap:.8rem}
+  details{
+    background:var(--card);border:2.5px solid var(--ink);border-radius:22px;padding:.4rem 1.3rem;
+  }
+  summary{
+    cursor:pointer;font-weight:900;font-size:1.05rem;padding:.85rem 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"Bowlby One",sans-serif;color:var(--pink-deep);font-size:1.4rem;flex:none}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 1.1rem;color:var(--muted);font-weight:700}
+
+  footer{padding:2.4rem 0 3rem;text-align:center}
+  footer .hand{font-size:1.7rem;color:var(--pink-deep)}
+  footer p{color:var(--muted);font-weight:800;margin:.4rem 0}
+  footer a{font-weight:900;text-decoration:none;padding:.4rem .3rem;display:inline-block}
+  footer .socials{justify-content:center}
+
+  @media (min-width:760px){
+    .hero{padding:3.2rem 0 2.4rem}
+    .hero-grid{grid-template-columns:1.08fr .92fr;gap:2.6rem}
+    .lanes{grid-template-columns:repeat(3,1fr)}
+    .shop-grid{grid-template-columns:1fr 1fr}
+    .help-grid{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .kit-grid{grid-template-columns:repeat(3,1fr)}
+    .cards{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .step{flex-direction:column}
+    .pkg-grid{grid-template-columns:repeat(3,1fr)}
+    .builder{padding:2.4rem}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    .work-intro{grid-template-columns:1.08fr .92fr;gap:2.6rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="#home">Marie You <span class="heart" aria-hidden="true">♥</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#help">Plant Help</a>
+      <a href="#work">Work With Me</a>
+      <a class="cta" href="#book">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME / HERO -->
+  <div class="hero" id="home" style="scroll-margin-top:96px">
+    <div class="hero-grid">
+      <div>
+        <span class="sticker">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" fill="#ff6ec7" stroke="#3d1030" stroke-width="1.6"/></svg>
+          Marie You · Little Rock, Arkansas
+        </span>
+        <h1>Hey bestie,<br />I’m <span class="pop under">Marie.</span></h1>
+        <p class="intro">
+          Follow for <strong>rescues, propagation &amp; easy care</strong> 🌱
+          I’m learning right alongside you — saving sad plants, chopping and propping,
+          and keeping it real about what actually works. Everything I do lives right here now:
+          my guides, plant help, and working with me.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#shop">Shop my guides</a>
+          <a class="btn btn-mint" href="#help">Get plant help</a>
+          <a class="btn btn-ghost" href="#work">Work with me</a>
+        </div>
+        <div class="socials" aria-label="Follow Marie">
+          <a class="social" href="https://www.instagram.com/marieyouu/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Instagram <small>@marieyouu</small></a>
+          <span class="social"><span class="dot" aria-hidden="true"></span>Facebook <small>5.2K followers</small></span>
+          <a class="social" href="https://www.tiktok.com/@marie..you" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>TikTok <small>@marie..you</small></a>
+          <a class="social" href="https://www.pinterest.com/marieyouu/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Pinterest <small>@marieyouu</small></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="tape">welcome to my corner!</span>
+        <img src="assets/shop.webp" alt="Pink Y2K sticker-style illustration of a smiling potted pothos with trailing vines, an open plant guide book, a pink shopping bag, and a spray bottle" width="1408" height="1760" />
+      </div>
+    </div>
+  </div>
+
+  <!-- LANES -->
+  <section aria-label="Everything in one place" style="padding-top:.6rem">
+    <div class="lanes">
+      <a class="lane" href="#shop">
+        <span class="hand">for plant parents</span>
+        <h3>Shop &amp; guides</h3>
+        <p>My $10 guides, my Amazon storefront, and the discount code I use with my favorite plant brands.</p>
+        <span class="go">Take me shopping →</span>
+      </a>
+      <a class="lane" href="#help">
+        <span class="hand">plant looking sad?</span>
+        <h3>Plant help</h3>
+        <p>Run the quick Plant Doctor quiz, or send me a photo on Instagram and we’ll figure it out together.</p>
+        <span class="go">Help my plant →</span>
+      </a>
+      <a class="lane" href="#work">
+        <span class="hand">for businesses &amp; brands</span>
+        <h3>Work with me</h3>
+        <p>Marie Media: reels, UGC, hosted collab visits, and Meta ads for Little Rock businesses.</p>
+        <span class="go">See services &amp; rates →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="section-head">
+      <span class="hand">treat yourself (and your plants)</span>
+      <h2>Shop &amp; <span class="pop">guides</span></h2>
+      <p class="lead">Beginner-friendly, no gatekeeping. Start with a guide, grab supplies from my storefront, and use my code where it counts.</p>
+    </div>
+    <div class="shop-grid">
+      <article class="product">
+        <span class="tag">Start here</span>
+        <h3>“Rich Off Plants” Starter Kit</h3>
+        <p>My beginner starter guide — the basics I wish somebody had handed me when I started: choosing plants, light, watering, and not panicking when a leaf yellows.</p>
+        <div class="row">
+          <span class="price">$10</span>
+          <a class="btn btn-primary" href="https://www.paypal.com/ncp/payment/W3544XH7NFDWJ" target="_blank" rel="noopener">Get the Starter Kit</a>
+        </div>
+      </article>
+      <article class="product">
+        <span class="tag">My ebook</span>
+        <h3>What My Plants Taught Me</h3>
+        <p>The softer side of plant parenthood — lessons from my own plants about patience, starting over, and growing at your own pace, plus care tips along the way.</p>
+        <div class="row">
+          <span class="price">$10</span>
+          <a class="btn btn-primary" href="https://www.paypal.com/ncp/payment/ZT57JLAPGM5VS" target="_blank" rel="noopener">Get the ebook</a>
+        </div>
+      </article>
+      <article class="product">
+        <span class="tag">Supplies</span>
+        <h3>My Amazon storefront</h3>
+        <p>Plant supplies and finds I keep in one place so you don’t have to hunt for links in old captions.</p>
+        <div class="row">
+          <a class="btn btn-ghost" href="https://a.co/d/06fWdvX7" target="_blank" rel="noopener">Shop my storefront</a>
+        </div>
+      </article>
+      <article class="product">
+        <span class="tag">Propagation fave</span>
+        <h3>Sphagnum moss</h3>
+        <p>The moss I reach for when I’m rooting cuttings and setting up props. If you saw it in a video, this is the link.</p>
+        <div class="row">
+          <a class="btn btn-ghost" href="https://amzn.to/4kave7b" target="_blank" rel="noopener">Get the moss</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="code-banner">
+      <span class="hand">save some coins, bestie</span>
+      <h3>Use my code: CREATEDBYMARIE</h3>
+      <p>One code, three plant brands I partner with. Shop Rosy Soil or Treleaf through my links, or tap copy and paste the code at checkout.</p>
+      <div class="code-row">
+        <span class="code" id="discountCode">CREATEDBYMARIE</span>
+        <a class="btn" href="https://rosysoil.com/CREATEDBYMARIE" target="_blank" rel="noopener">Shop Rosy Soil · 10% off</a>
+        <a class="btn" href="https://treleaf.shop/CREATEDBYMARIE" target="_blank" rel="noopener">Shop Treleaf · 10% off</a>
+        <button class="btn btn-light" type="button" id="copyCodeBtn">Copy code</button>
+      </div>
+      <div class="brand-chips">
+        <span>Rosy Soil · 10% off</span>
+        <span>Treleaf · 10% off</span>
+        <span>TN Nursery · $5 off</span>
+      </div>
+      <p class="code-note" id="codeNote" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- PLANT HELP -->
+  <section id="help">
+    <div class="section-head">
+      <span class="hand">don’t throw it away yet!</span>
+      <h2>Plant <span class="pop">help</span></h2>
+      <p class="lead">Yellow leaves? Mushy roots? A rescue that’s not bouncing back? Start here before you give up on her.</p>
+    </div>
+    <div class="help-grid">
+      <article class="help-card">
+        <h3>Root Crew Plant Doctor</h3>
+        <p>My quick plant-help quiz — answer a few questions about what your plant is doing and get pointed in the right direction.</p>
+        <ol>
+          <li>Open the Plant Doctor</li>
+          <li>Answer the short quiz about your plant</li>
+          <li>Follow the care steps it gives you</li>
+        </ol>
+        <a class="btn btn-primary" href="https://root-crew-cure.base44.app" target="_blank" rel="noopener">Open Plant Doctor</a>
+      </article>
+      <article class="help-card">
+        <h3>Send me a photo</h3>
+        <p>Still stuck? DM me a clear photo of your plant on Instagram — leaves, soil, and the pot if you can. Tell me how you’ve been watering and where she sits for light, and I’ll help you sort it out.</p>
+        <ol>
+          <li>Snap a clear photo in good light</li>
+          <li>DM it to @marieyouu on Instagram</li>
+          <li>Add your watering + light routine</li>
+        </ol>
+        <a class="btn btn-mint" href="https://www.instagram.com/marieyouu/" target="_blank" rel="noopener">DM me on Instagram</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORK WITH ME -->
+  <section id="work">
+    <div class="work-intro">
+      <div>
+        <span class="sticker">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z" fill="#ff6ec7" stroke="#3d1030" stroke-width="1.6"/></svg>
+          Marie Media · Little Rock, Arkansas
+        </span>
+        <h2 style="font-size:clamp(2rem,7vw,3.4rem);margin:1rem 0 .9rem">Your business,<br />but make it <span class="pop">pop.</span></h2>
+        <p class="intro" style="font-size:1.13rem;font-weight:700;color:var(--muted);max-width:34rem;margin:0 0 1.4rem">
+          For local businesses and brands: I help you get seen with
+          <strong style="color:var(--ink)">reels, UGC, hosted collab visits, and Meta ads</strong>.
+          Real content, real local audience, no corporate blah.
+          You run your business. I’ll help people actually find it.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#book">Book a collab</a>
+          <a class="btn btn-ghost" href="#packages">See starting rates</a>
+        </div>
+        <p class="hero-note">Restaurants · salons · boutiques · plant shops · any small business that needs exposure</p>
+      </div>
+      <div class="hero-art">
+        <span class="tape">let’s get you seen!</span>
+        <img src="assets/hero.webp" alt="Pink Y2K sticker-style illustration of a phone playing a reel, with a potted pothos, a restaurant cloche, a megaphone, hearts and comment bubbles" width="1408" height="1760" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- MEDIA KIT -->
+    <div id="mediakit" style="scroll-margin-top:96px">
+      <div class="section-head">
+        <span class="hand">the numbers, real quick</span>
+        <h2>Media kit <span class="pop">snapshot</span></h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>5.2K</b><span>Facebook followers</span></div>
+        <div class="stat"><b>75K</b><span>Facebook views / 30 days</span></div>
+        <div class="stat"><b>3,582</b><span>TikTok · @marie..you</span></div>
+        <div class="stat"><b>1,364</b><span>Instagram · @marieyouu</span></div>
+      </div>
+      <p class="stats-note">Audience snapshot, December 2026 — mostly right here in Little Rock &amp; North Little Rock.</p>
+      <div class="kit-grid">
+        <div class="kit">
+          <h3>Who you reach</h3>
+          <ul>
+            <li>Local Little Rock &amp; North Little Rock audience</li>
+            <li>Plant parents, beginners, and small-business shoppers</li>
+            <li>Facebook-first, with Instagram, TikTok &amp; Pinterest</li>
+          </ul>
+        </div>
+        <div class="kit">
+          <h3>What I offer</h3>
+          <ul>
+            <li>Reels, posts &amp; UGC content</li>
+            <li>Hosted collab visits &amp; honest reviews</li>
+            <li>Meta ads management for local businesses</li>
+          </ul>
+        </div>
+        <div class="kit">
+          <h3>Starting rates</h3>
+          <ul>
+            <li>Facebook post from $100+</li>
+            <li>Reel from $150+ · Review from $175+</li>
+            <li>UGC from $250+ · Monthly from $400+/mo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" style="padding-top:.6rem">
+    <div class="section-head">
+      <span class="hand">pick your lane, bestie</span>
+      <h2>What I can do <span class="pop">for you</span></h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3d1030" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="#fff"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="#ff6ec7"/></svg>
+        </div>
+        <h3>Reels &amp; social content</h3>
+        <p>Short, scroll-stopping videos and posts made for your business — filmed, edited, and captioned so people stop, watch, and remember you.</p>
+        <ul>
+          <li>Reels for Instagram, Facebook &amp; TikTok</li>
+          <li>Hooks and captions that sound like a person</li>
+          <li>Posted to my audience, or made for yours</li>
+        </ul>
+        <span class="price-tag">Reels from $150+</span>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3d1030" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="#fff"/><circle cx="12" cy="13.5" r="3.5" fill="#c9a7eb"/></svg>
+        </div>
+        <h3>UGC for your brand</h3>
+        <p>Creator-style content your business can post and run as ads — honest, beginner-friendly, and made to feel like a real recommendation, not a commercial.</p>
+        <ul>
+          <li>Product demos, reviews &amp; unboxings</li>
+          <li>Delivered ready to post on your pages</li>
+          <li>Great raw material for your own ads</li>
+        </ul>
+        <span class="price-tag">UGC from $250+</span>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3d1030" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 0 1 16 0z" fill="#fff"/><path d="M2.5 20.5h19M12 9V7M10 7h4" /></svg>
+        </div>
+        <h3>Hosted collab visits</h3>
+        <p>Invite me in, I experience it like a real customer, and I share the visit with my local audience. Perfect for restaurants and shops people need to <em>see</em> to try.</p>
+        <ul>
+          <li>On-site filming during your visit</li>
+          <li>Review-style reel + posts</li>
+          <li>Local audience that can actually pull up</li>
+        </ul>
+        <span class="price-tag">Reviews from $175+</span>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3d1030" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 .5V10.5L3 11z" fill="#fff"/><path d="M7 10.5L19 5v14l-12-4.5" fill="#ffd6ec"/><path d="M9.5 15v4a2 2 0 0 0 4 0v-2.6"/></svg>
+        </div>
+        <h3>Meta ads management</h3>
+        <p>Want your content in front of even more local people? I’ll set up and manage Facebook &amp; Instagram ads for your business, targeted to the folks near you.</p>
+        <ul>
+          <li>Campaign setup + local targeting</li>
+          <li>Ad creative from our content together</li>
+          <li>Check-ins so you know what’s running</li>
+        </ul>
+        <span class="price-tag">Custom quote</span>
+        <p class="fine" style="margin-top:.8rem">You pay your ad spend directly to Meta — I charge a management fee for running it. No promised results, just honest setup and steady management.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section aria-label="Recent collab" style="padding-top:.6rem">
+    <div class="proof">
+      <span class="hand">recent collab</span>
+      <h2>First local restaurant collab: Asian Capitol</h2>
+      <p>
+        In December 2026 I did my first hosted local restaurant collab with Asian Capitol
+        Restaurant &amp; Bar here in Little Rock — a real visit, filmed and shared with my audience.
+        That’s the energy I bring to every local business: show up, experience it for real,
+        and tell the story like a person, not an ad.
+      </p>
+      <p>Your spot could be next. Especially if you’re a small business that just needs more local eyes on you.</p>
+      <div class="who">
+        <span>Hosted visit · Dec 2026</span>
+        <span>Little Rock, AR</span>
+        <span>Reel + social posts</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="padding-top:.6rem">
+    <div class="section-head">
+      <span class="hand">easy as 1, 2, 3</span>
+      <h2>How it <span class="pop">works</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" aria-hidden="true">1</div>
+        <div>
+          <h3>We chat</h3>
+          <p>Tell me about your business and what you need — more foot traffic, more followers, a launch, a slow season boost. DM or email, whatever’s easy.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">2</div>
+        <div>
+          <h3>We make a plan</h3>
+          <p>I’ll put together a simple package and price based on your goals. No confusing packages, no pressure — just what actually fits.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">3</div>
+        <div>
+          <h3>We post &amp; promote</h3>
+          <p>I film, edit, and post — and if we’re running ads, I set them up and keep an eye on them while you focus on your customers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" style="padding-top:.6rem">
+    <div class="section-head">
+      <span class="hand">starting points, not surprises</span>
+      <h2>Packages &amp; <span class="pop">starting rates</span></h2>
+      <p class="lead">Tap “I want this” on anything that fits and it’ll drop into your inquiry below. Final quotes depend on the scope — we’ll lock it in together before anything starts.</p>
+    </div>
+    <div class="pkg-grid" id="pkgGrid">
+      <div class="pkg">
+        <span class="pkg-name">Facebook post</span>
+        <span class="pkg-price">$100+ <small>/ post</small></span>
+        <p>A post to my Facebook audience featuring your business, product, or event.</p>
+        <button type="button" data-service="Facebook post ($100+)">I want this</button>
+      </div>
+      <div class="pkg">
+        <span class="pkg-name">Reel</span>
+        <span class="pkg-price">$150+ <small>/ reel</small></span>
+        <p>One filmed-and-edited reel with hook, captions, and a call to action.</p>
+        <button type="button" data-service="Reel ($150+)">I want this</button>
+      </div>
+      <div class="pkg">
+        <span class="pkg-name">Review / hosted visit</span>
+        <span class="pkg-price">$175+ <small>/ visit</small></span>
+        <p>I come experience your business and share an honest review with my audience.</p>
+        <button type="button" data-service="Review / hosted visit ($175+)">I want this</button>
+      </div>
+      <div class="pkg">
+        <span class="pkg-name">UGC content</span>
+        <span class="pkg-price">$250+ <small>/ piece</small></span>
+        <p>Creator-style content delivered to you, ready for your pages and your ads.</p>
+        <button type="button" data-service="UGC content ($250+)">I want this</button>
+      </div>
+      <div class="pkg featured">
+        <span class="pkg-name">Monthly content</span>
+        <span class="pkg-price">$400+ <small>/ month</small></span>
+        <p>Ongoing content so your business stays visible month after month, not just once.</p>
+        <button type="button" data-service="Monthly content ($400+/mo)">I want this</button>
+      </div>
+      <div class="pkg">
+        <span class="pkg-name">Meta ads management</span>
+        <span class="pkg-price">Custom <small>quote</small></span>
+        <p>I run your Facebook &amp; Instagram ads. You pay ad spend to Meta; my fee is for management.</p>
+        <button type="button" data-service="Meta ads management (custom quote)">I want this</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK / INQUIRY / CONTACT -->
+  <section id="book" style="padding-top:.6rem">
+    <div class="builder">
+      <span class="hand" style="color:var(--pink-deep);font-size:1.5rem;display:block;transform:rotate(-1.5deg)">ready when you are</span>
+      <h2>Let’s work <span class="pop">together</span></h2>
+      <p class="lead">Fill this in and it’ll open a ready-to-send email to me. Prefer DMs? I’m <a href="https://www.instagram.com/marieyouu/" target="_blank" rel="noopener"><strong>@marieyouu</strong></a> on Instagram.</p>
+
+      <div class="field">
+        <label id="svcLabel">What are you interested in? (tap all that fit)</label>
+        <div class="chips" role="group" aria-labelledby="svcLabel" id="svcChips">
+          <button type="button" class="chip" data-service="Facebook post ($100+)" aria-pressed="false">Facebook post</button>
+          <button type="button" class="chip" data-service="Reel ($150+)" aria-pressed="false">Reel</button>
+          <button type="button" class="chip" data-service="Review / hosted visit ($175+)" aria-pressed="false">Hosted visit / review</button>
+          <button type="button" class="chip" data-service="UGC content ($250+)" aria-pressed="false">UGC</button>
+          <button type="button" class="chip" data-service="Monthly content ($400+/mo)" aria-pressed="false">Monthly content</button>
+          <button type="button" class="chip" data-service="Meta ads management (custom quote)" aria-pressed="false">Meta ads</button>
+          <button type="button" class="chip" data-service="Not sure yet — help me pick" aria-pressed="false">Not sure yet</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="biz">Your business name</label>
+          <input type="text" id="biz" placeholder="e.g. Sweet Roots Bakery" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="yourname">Your name</label>
+          <input type="text" id="yourname" placeholder="e.g. Jordan" autocomplete="name" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="goal">What’s the goal?</label>
+        <textarea id="goal" placeholder="e.g. We just opened in North Little Rock and need local people to know we exist. Thinking a hosted visit + a reel to start."></textarea>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" id="sendBtn" href="mailto:ivorymariee49@gmail.com?subject=Marie%20Media%20inquiry">Send my inquiry</a>
+        <button class="btn btn-ghost" type="button" id="copyBtn">Copy my email</button>
+      </div>
+      <p class="copy-note" id="copyNote" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:.6rem">
+    <div class="section-head">
+      <span class="hand">real questions, real answers</span>
+      <h2>Before you <span class="pop">ask</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>I bought a guide — how do I get it?</summary>
+        <p>Checkout is through PayPal, and I send your guide to you after payment. If you don’t see it, DM me on Instagram at @marieyouu with the name/email you paid with and I’ll get you sorted.</p>
+      </details>
+      <details>
+        <summary>My plant is struggling. Where do I start?</summary>
+        <p>Run the Root Crew Plant Doctor quiz in the Plant Help section above — it’s quick. If you’re still stuck, DM me a clear photo on Instagram with your watering and light routine and we’ll figure it out together.</p>
+      </details>
+      <details>
+        <summary>Do you guarantee results for businesses?</summary>
+        <p>No — and be careful with anybody who does. What I can promise is real content, posted to a real local audience, with honest effort behind it. Views and sales depend on a lot of things, and I’ll always be straight with you about that.</p>
+      </details>
+      <details>
+        <summary>How does the ads part work?</summary>
+        <p>You pay your ad spend directly to Meta (Facebook/Instagram), so that money stays in your account and under your control. I charge a separate management fee to set up the campaigns, target local audiences, use our best content as the creative, and check in on performance with you. Pricing is a custom quote based on what you need.</p>
+      </details>
+      <details>
+        <summary>Where do you work?</summary>
+        <p>I’m based in Little Rock, Arkansas, and my audience is heavily Little Rock and North Little Rock — perfect if your customers are local. For UGC, I can work with brands from anywhere since the content is delivered digitally.</p>
+      </details>
+      <details>
+        <summary>What do you need from me to start?</summary>
+        <p>Just a quick chat about your business and your goal. For a hosted visit, we’ll pick a day and you host the experience. For UGC, you send the product (or I come to you). Then I handle the filming, editing, and posting.</p>
+      </details>
+      <details>
+        <summary>I’m small / just starting. Is this for me?</summary>
+        <p>Yes — honestly, that’s who I love working with most. Small businesses that need exposure are my whole lane. We can start with one post or one reel and grow from there. No big-agency minimums, no pressure.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer id="contact" style="scroll-margin-top:96px">
+    <span class="hand">let’s grow together</span>
+    <p><strong>Marie You</strong> · plants, guides &amp; Marie Media · Little Rock, Arkansas</p>
+    <div class="socials" aria-label="Follow Marie">
+      <a class="social" href="https://www.instagram.com/marieyouu/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Instagram <small>@marieyouu</small></a>
+      <span class="social"><span class="dot" aria-hidden="true"></span>Facebook <small>5.2K followers</small></span>
+      <a class="social" href="https://www.tiktok.com/@marie..you" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>TikTok <small>@marie..you</small></a>
+      <a class="social" href="https://www.pinterest.com/marieyouu/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Pinterest <small>@marieyouu</small></a>
+    </div>
+    <p>
+      <a href="#shop">Shop</a> ·
+      <a href="#help">Plant Help</a> ·
+      <a href="#work">Work With Me</a> ·
+      <a href="mailto:ivorymariee49@gmail.com">ivorymariee49@gmail.com</a>
+    </p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var EMAIL = "ivorymariee49@gmail.com";
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#svcChips .chip"));
+  var pkgBtns = Array.prototype.slice.call(document.querySelectorAll("#pkgGrid button[data-service]"));
+  var biz = document.getElementById("biz");
+  var yourname = document.getElementById("yourname");
+  var goal = document.getElementById("goal");
+  var sendBtn = document.getElementById("sendBtn");
+  var copyBtn = document.getElementById("copyBtn");
+  var copyNote = document.getElementById("copyNote");
+  var copyCodeBtn = document.getElementById("copyCodeBtn");
+  var codeNote = document.getElementById("codeNote");
+
+  function copyText(text, done){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    } else { done(false); }
+  }
+  copyCodeBtn.addEventListener("click", function(){
+    copyText("CREATEDBYMARIE", function(ok){
+      codeNote.textContent = ok
+        ? "Copied! Paste CREATEDBYMARIE at checkout."
+        : "Long-press to copy: CREATEDBYMARIE";
+    });
+  });
+
+  function selected(){
+    return chips.filter(function(c){ return c.getAttribute("aria-pressed")==="true"; })
+                .map(function(c){ return c.getAttribute("data-service"); });
+  }
+  function syncPkgButtons(){
+    var sel = selected();
+    pkgBtns.forEach(function(b){
+      var on = sel.indexOf(b.getAttribute("data-service")) !== -1;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Added ✓" : "I want this";
+    });
+  }
+  function updateMailto(){
+    var sel = selected();
+    var bizName = biz.value.trim();
+    var subject = "Marie Media inquiry" + (bizName ? " — " + bizName : "");
+    var lines = ["Hi Marie!", ""];
+    if (yourname.value.trim()) lines.push("I'm " + yourname.value.trim() + (bizName ? " from " + bizName : "") + ".");
+    else if (bizName) lines.push("I'm reaching out from " + bizName + ".");
+    lines.push("");
+    lines.push("I'm interested in: " + (sel.length ? sel.join(", ") : "(not sure yet — help me pick)"));
+    if (goal.value.trim()) { lines.push(""); lines.push("Our goal: " + goal.value.trim()); }
+    lines.push("");
+    lines.push("Can we chat about next steps and a quote? Thanks!");
+    sendBtn.href = "mailto:" + EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+  function toggleService(service){
+    chips.forEach(function(c){
+      if (c.getAttribute("data-service") === service){
+        c.setAttribute("aria-pressed", c.getAttribute("aria-pressed")==="true" ? "false" : "true");
+      }
+    });
+    syncPkgButtons();
+    updateMailto();
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){ toggleService(c.getAttribute("data-service")); });
+  });
+  pkgBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      toggleService(b.getAttribute("data-service"));
+      document.getElementById("book").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  [biz, yourname, goal].forEach(function(el){
+    el.addEventListener("input", updateMailto);
+  });
+  copyBtn.addEventListener("click", function(){
+    copyText(EMAIL, function(ok){
+      copyNote.textContent = ok
+        ? "Copied! Paste it into your email app: " + EMAIL
+        : "My email is " + EMAIL + " — long-press to copy it.";
+    });
+  });
+  syncPkgButtons();
+  updateMailto();
+})();
+</script>
+</body>
+</html>
